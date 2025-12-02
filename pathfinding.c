@@ -234,14 +234,11 @@ astar(struct context *ctx, uint start, uint goal) {
 		current = &ctx->hash[list];
 		if (current->coord == goal)
 			return list;
+		else if (size != 1 && current->next < 0)
+			return -1; // the last open node, can't find goal
+		// remove from list (close)
 		struct pathfinding_neighbor neighbor[NEIGHBOR_MAX];
 		int n = ctx->func(ctx->ud, current->coord, neighbor);
-		if (n == 0) {
-			if (current->next < 0) {
-				return -1;	// the last open node, can't find goal
-			}
-		}
-		// remove from list (close)
 		current->fscore = 0;
 		list = current->next;
 		int i;
